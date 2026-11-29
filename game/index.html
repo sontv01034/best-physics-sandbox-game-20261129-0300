@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Scrapyard Physics Sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-mark">⚙</span>
+    <span class="brand-name">TUMBLEWORKS</span>
+    <span class="brand-sub">scrapyard physics sandbox</span>
+  </div>
+  <nav id="level-tabs" aria-label="Challenges"></nav>
+  <div class="hud">
+    <span id="level-name">Bridge the Gap</span>
+    <span id="budget">Scrap 100 / 100</span>
+  </div>
+</header>
+
+<main id="stage">
+  <canvas id="game" width="1280" height="800"
+    aria-label="Tumbleworks physics sandbox: build structures from beams, wheels, springs and rockets, then run the simulation"></canvas>
+  <div id="win-banner" role="status">
+    <div id="win-stars">★★★</div>
+    <div class="win-title">Goal complete!</div>
+    <div id="win-detail"></div>
+  </div>
+  <div id="goal-bar">
+    <span id="goal">Get the cart across the gap to the flag.</span>
+    <span id="status-line">Paused — build, then press Space to run</span>
+  </div>
+</main>
+
+<footer id="toolbar" aria-label="Build toolbar"></footer>
+
+<p id="help">
+  Build with the mouse: drag beams, planks and springs between two points (they weld to nearby joints),
+  click to place wheels, balls, rockets and anchors. Keys 1–7 pick a part, 8 is the eraser,
+  Space runs or pauses the simulation, R resets the level, C clears your build, M toggles sound.
+</p>
+<p id="status" role="status" aria-live="polite"></p>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

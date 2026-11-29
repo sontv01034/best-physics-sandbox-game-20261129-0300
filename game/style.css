@@ -1,0 +1,166 @@
+/* Tumbleworks — page layout and the build toolbar. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #141a22;
+  color: #e8e4d8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  position: relative;
+  height: 100vh;
+}
+
+#topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 14px;
+  background: rgba(29, 38, 50, 0.92);
+  border-bottom: 2px solid #2e3a48;
+}
+
+.brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.brand-mark { font-size: 20px; color: #e8b93c; }
+.brand-name { font-weight: 800; letter-spacing: 2px; font-size: 18px; color: #f2ede0; }
+.brand-sub { font-size: 12px; color: #9aa8b8; letter-spacing: 0.5px; }
+
+#level-tabs { display: flex; gap: 6px; margin-left: 8px; }
+
+.level-tab {
+  background: #26313f;
+  color: #c8d2de;
+  border: 1px solid #3a4858;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.level-tab:hover { background: #2f3d4e; }
+.level-tab.selected { background: #e8b93c; color: #20242c; border-color: #e8b93c; }
+
+.hud { margin-left: auto; display: flex; gap: 16px; align-items: baseline; }
+#level-name { font-weight: 700; font-size: 14px; }
+#budget {
+  font-weight: 700;
+  font-size: 14px;
+  color: #e8b93c;
+  background: #26313f;
+  border: 1px solid #3a4858;
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  background: #1d2f4d;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#goal-bar {
+  position: absolute;
+  left: 12px;
+  top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(16, 22, 30, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 8px 12px;
+  max-width: 560px;
+  pointer-events: none;
+}
+#goal { font-weight: 700; font-size: 14px; color: #f2ede0; }
+#status-line { font-size: 12px; color: #b8c4d0; }
+
+#win-banner {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%) scale(0.9);
+  text-align: center;
+  background: rgba(20, 28, 38, 0.92);
+  border: 2px solid #e8b93c;
+  border-radius: 12px;
+  padding: 18px 28px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  max-width: 520px;
+}
+#win-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+#win-stars { font-size: 30px; color: #e8b93c; letter-spacing: 6px; }
+.win-title { font-size: 22px; font-weight: 800; margin-top: 4px; }
+#win-detail { font-size: 13px; color: #b8c4d0; margin-top: 6px; line-height: 1.45; }
+
+#toolbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(29, 38, 50, 0.92);
+  border-top: 2px solid #2e3a48;
+  overflow-x: auto;
+}
+
+.tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 86px;
+  padding: 7px 10px;
+  background: #26313f;
+  color: #e8e4d8;
+  border: 2px solid #3a4858;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tool-btn:hover { background: #2f3d4e; border-color: #5a6b7d; }
+.tool-btn.selected { background: #e8b93c; color: #20242c; border-color: #e8b93c; }
+.tool-btn.too-expensive { opacity: 0.45; }
+.tool-name { font-size: 13px; font-weight: 700; white-space: nowrap; }
+.tool-sub { font-size: 11px; color: #9aa8b8; white-space: nowrap; }
+.tool-btn.selected .tool-sub { color: #4a3d12; }
+
+#help {
+  position: absolute;
+  bottom: 66px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #aab8c6;
+  background: rgba(20, 26, 34, 0.55);
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
